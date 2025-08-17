@@ -1,0 +1,75 @@
+$ mkdir supabase-prisma
+
+$ cd supabase-prisma
+
+$ npm i ts-node @types/node --save-dev
+    // Install TypeScript and Node.js types for development
+    // This will allow us to use TypeScript and Node.js types in our project
+
+$ npm i supabase --save-dev
+    // Install Supabase client for development
+    // This will allow us to use Supabase features in our project
+
+$ npx supabase init
+    // Generate VS Code settings for Deno? [y/N] N
+    // Generate IntelliJ Settings for Deno? [y/N] N
+    // Finished supabase init.
+
+$ npx supabase start
+    // pulls the supabase docker images
+    // Generates the necessary keys and configuration files
+
+$ npm i prisma --save-dev
+    // Install Prisma client for development
+    // This will allow us to use Prisma features in our project
+
+
+$ npx prisma init
+    // Initializes Prisma in the project
+    // Creates a new `prisma` directory with a `schema.prisma` file
+
+
+//TODO: Add database URL from supabase generated key "DB URL" to .env file key "DATABASE_URL"
+
+// after adding schema in schema.prisma file, run the following commands to generate Prisma client and migrate the database\
+$ npx prisma db push
+    // This will push the schema changes to the database
+
+$ npx prisma migrate dev --name database_init
+    // This will create a new migration file and apply it to the database
+    // If you have made changes to the schema, this command will also update the Prisma client
+    // "database_init" is the name of the migration, you can change it to whatever you like
+
+// try this if the above command fails
+$ npx prisma migrate reset
+    // This will reset the database and apply all migrations from scratch
+    $ npx prisma migrate dev --name database_init
+
+$ npx prisma db seed
+    // This will run the seed script defined in `prisma/seed.ts`
+    // Make sure you have a seed script defined in `prisma/seed.ts` to populate your database with initial data
+
+$ npx tsx src/prisma.ts
+    // This will run the Prisma client script defined in `src/prisma.ts`
+    // Make sure you have a Prisma client script defined in `src/prisma.ts` to interact with your database
+
+//! Helpful Commands
+// Stop Supabase and backup current state: 
+    $ npx supabase stop --backup or npm run db-stop
+// Kill all running supabase docker container if you've deleted the project that started them: 
+    $ docker stop $(docker ps -aq --filter "name=supabase") && docker rm $(docker ps -aq --filter "name=supabase")
+// Check the status of Supabase and also view key information:
+    $ npx supabase status
+
+// Stop Supabase
+    $ npx supabase stop
+    //! Stopped supabase local development setup.
+    //! Local data are backed up to docker volume. Use docker to show them: docker volume ls --filter label=com.supabase.cli.project=supabase-prisma
+
+// Start Supabase again
+    $ npx supabase start
+    //! Started supabase local development setup.
+    //! Local data are backed up to docker volume. Use docker to show them: docker volume ls --filter label=com.supabase.cli.project=supabase-prisma
+
+// Deploy the database schema to production
+    $ npx prisma migrate deploy
