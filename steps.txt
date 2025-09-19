@@ -15,6 +15,7 @@ $ npx supabase init
     // Generate IntelliJ Settings for Deno? [y/N] N
     // Finished supabase init.
 
+//TODO: Install Docker first
 $ npx supabase start
     // pulls the supabase docker images
     // Generates the necessary keys and configuration files
